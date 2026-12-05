@@ -1,25 +1,33 @@
-// ─── Config — Environment Variable Loader ───────────────
+// ─── Config — Runtime Settings & Defaults ───────────────
 require('dotenv').config();
 
-const PORT = process.env.PORT || 3002;
+const pkg = require('../package.json');
+
+function parsePositiveInt(value, fallback) {
+    const parsed = Number.parseInt(value, 10);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+const APP_NAME = 'Free Edge TTS API';
+const APP_VERSION = pkg.version || '3.0.0';
+const PORT = parsePositiveInt(process.env.PORT, 3000);
 const NODE_ENV = process.env.NODE_ENV || 'development';
 
-// CORS origins — env var supplements the hardcoded production hosts
-const _envOrigins = process.env.ALLOWED_ORIGINS
-    ? process.env.ALLOWED_ORIGINS.split(',').map(s => s.trim())
-    : ['http://localhost:5500', 'http://127.0.0.1:5500', 'https://uandi.media', 'http://127.0.0.1:5529/index.htm'];
-
-// These are ALWAYS allowed
-const ALWAYS_ALLOWED = [
-    'https://ai-powered-tour.netlify.app',
-    'https://ai-powered-tour.onrender.com',
-    'https://uandi.media','http://127.0.0.1:5528'
-];
-
-const ALLOWED_ORIGINS = [...new Set([..._envOrigins, ...ALWAYS_ALLOWED])];
+// Built-in abuse-prevention & synthesis limits
+const MAX_TEXT_LENGTH = 5000;
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const RATE_LIMIT_MAX = 120;
+const TTS_CONNECTION_TIMEOUT_MS = 10 * 1000;
+const TTS_SYNTHESIS_TIMEOUT_MS = 30 * 1000;
 
 module.exports = {
+    APP_NAME,
+    APP_VERSION,
     PORT,
     NODE_ENV,
-    ALLOWED_ORIGINS
+    MAX_TEXT_LENGTH,
+    RATE_LIMIT_WINDOW_MS,
+    RATE_LIMIT_MAX,
+    TTS_CONNECTION_TIMEOUT_MS,
+    TTS_SYNTHESIS_TIMEOUT_MS,
 };

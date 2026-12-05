@@ -1,7 +1,7 @@
 {
   "name": "ai-tour-backend",
-  "version": "1.0.0",
-  "description": "AI-Powered Virtual Tour Guide Backend — Mount Zion CBSE",
+  "version": "3.0.0",
+  "description": "Free Public Microsoft Edge Neural Text-to-Speech API",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
